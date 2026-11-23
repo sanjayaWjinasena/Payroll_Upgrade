@@ -6,3 +6,7 @@ def post_init_hook(env):
     if plan:
         env['res.company'].search([('jin_division_plan_id', '=', False)]).write(
             {'jin_division_plan_id': plan.id})
+    executive = env['hr.employee.category'].search([('name', '=ilike', 'Executive')], limit=1)
+    if executive:
+        for company in env['res.company'].search([('jin_lieu_tag_ids', '=', False)]):
+            company.jin_lieu_tag_ids = executive

@@ -27,3 +27,6 @@ class ResConfigSettings(models.TransientModel):
     jin_nopay_input_code = fields.Char(
         related='company_id.jin_nopay_input_code', readonly=False)
     jin_nopay_divisor = fields.Float(related='company_id.jin_nopay_divisor', readonly=False)
+    jin_lieu_leave_type_id = fields.Many2one(
+        related='company_id.jin_lieu_leave_type_id', readonly=False)
+    jin_lieu_tag_ids = fields.Many2many(related='company_id.jin_lieu_tag_ids', readonly=False)

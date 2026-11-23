@@ -1,9 +1,12 @@
 {
     'name': 'Jinasena Payroll Upgrade',
-    'version': '17.0.2.0.0',
+    'version': '17.0.3.0.0',
     'category': 'Human Resources/Employees',
     'summary': 'Closes the DMS vs Odoo 17 HR/Payroll gaps (phase 1: employee master)',
     'description': """
+Phase 3, leave: allowed tags per time off type, short leave limits, first-year
+pro-rata annual leave, lieu leave for holiday work.
+
 Phase 2, attendance: punch import and pairing, late / early / OT / holiday rules,
 exception queue, correction requests, OT Sheet generation, attendance reports.
 

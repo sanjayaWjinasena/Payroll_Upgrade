@@ -42,3 +42,12 @@ class ResCompany(models.Model):
     jin_nopay_divisor = fields.Float(
         string='Days per Month for No Pay', default=30.0,
         help='Daily rate for No Pay = contract wage / this number.')
+
+    # Phase 3: leave
+    jin_lieu_leave_type_id = fields.Many2one(
+        'hr.leave.type', string='Lieu Leave Type',
+        help='Time off type allocated (1 day) for holiday work by lieu-category employees.')
+    jin_lieu_tag_ids = fields.Many2many(
+        'hr.employee.category', 'jin_company_lieu_tag_rel', 'company_id', 'tag_id',
+        string='Lieu Leave Tags',
+        help='Employees with these tags get lieu leave for holiday work instead of holiday OT.')

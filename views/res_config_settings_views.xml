@@ -52,6 +52,14 @@
                     <setting string="Holiday work" help="Multipliers are set per holiday in Time Off / Public Holidays">
                         <field name="jin_holiday_full_day"/>
                     </setting>
+                    <setting string="Lieu leave" help="Employees with these tags get a lieu-leave day for holiday work instead of holiday OT">
+                        <div class="row">
+                            <label for="jin_lieu_leave_type_id" class="col-6"/>
+                            <field name="jin_lieu_leave_type_id" class="col-6" options="{'no_create': True}"/>
+                            <label for="jin_lieu_tag_ids" class="col-6"/>
+                            <field name="jin_lieu_tag_ids" widget="many2many_tags" class="col-6"/>
+                        </div>
+                    </setting>
                     <setting string="No Pay" help="Absent days become a No Pay payroll input">
                         <div class="row">
                             <label for="jin_nopay_input_code" class="col-6"/>

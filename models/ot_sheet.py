@@ -120,10 +120,3 @@ class HrOtSheetLine(models.Model):
 
     jin_generated = fields.Boolean(string='From Attendance', readonly=True, copy=False)
 
-
-class HrAttendanceLieu(models.Model):
-    _inherit = 'hr.attendance'
-
-    def _jin_gets_lieu(self):
-        """Holiday work rewarded with lieu leave instead of holiday OT (phase 3)."""
-        return False

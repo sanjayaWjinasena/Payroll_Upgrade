@@ -304,6 +304,7 @@
                 <field name="jin_ot_hours" optional="show"/>
                 <field name="jin_holiday_hours" optional="hide"/>
                 <field name="jin_amended" optional="hide"/>
+                <field name="jin_lieu_allocation_id" optional="hide"/>
             </xpath>
         </field>
     </record>
@@ -414,6 +415,21 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='request_unit']" position="after">
                 <field name="jin_is_short_leave"/>
+                <field name="jin_short_max_per_month" invisible="not jin_is_short_leave"/>
+                <field name="jin_short_max_hours" invisible="not jin_is_short_leave"/>
+                <field name="jin_employee_category_ids" widget="many2many_tags"/>
+            </xpath>
+            <xpath expr="//group[@name='configuration']" position="after">
+                <group string="First-Year Pro-Rata" name="jin_prorata">
+                    <field name="jin_is_prorata"/>
+                    <field name="jin_prorata_q1" invisible="not jin_is_prorata"/>
+                    <field name="jin_prorata_q2" invisible="not jin_is_prorata"/>
+                    <field name="jin_prorata_q3" invisible="not jin_is_prorata"/>
+                    <field name="jin_prorata_q4" invisible="not jin_is_prorata"/>
+                    <button name="action_jin_generate_prorata" type="object"
+                            string="Generate This Year's First-Year Allocations"
+                            class="btn-secondary" colspan="2" invisible="not jin_is_prorata"/>
+                </group>
             </xpath>
         </field>
     </record>
