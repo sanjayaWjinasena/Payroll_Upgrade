@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_payroll_upgrade" model="ir.ui.view">
+        <field name="name">res.config.settings.form.jinasena.payroll.upgrade</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='hr']" position="inside">
+                <block title="Jinasena: Division and Alerts" name="jin_payroll_upgrade_settings">
+                    <setting string="Division" help="Analytic plan whose accounts are employee Divisions">
+                        <field name="jin_division_plan_id" options="{'no_create': True}"/>
+                    </setting>
+                    <setting string="Retirement" help="Retirement age and how many days before to alert">
+                        <div class="row">
+                            <label for="jin_retirement_age" class="col-6"/>
+                            <field name="jin_retirement_age" class="col-6"/>
+                            <label for="jin_retirement_lead_days" class="col-6"/>
+                            <field name="jin_retirement_lead_days" class="col-6"/>
+                        </div>
+                    </setting>
+                    <setting string="Probation and contract end" help="Days before the date to alert the HR responsible">
+                        <div class="row">
+                            <label for="jin_probation_lead_days" class="col-6"/>
+                            <field name="jin_probation_lead_days" class="col-6"/>
+                            <label for="jin_contract_end_lead_days" class="col-6"/>
+                            <field name="jin_contract_end_lead_days" class="col-6"/>
+                        </div>
+                    </setting>
+                    <setting string="Weekly digest" help="Channel for birthdays and service anniversaries">
+                        <field name="jin_digest_channel_id" options="{'no_create': True}"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_employee_movement"
+              name="Movements"
+              parent="hr.menu_hr_employee_payroll"
+              action="action_employee_movement"
+              sequence="20"
+              groups="hr.group_hr_user"/>
+</odoo>

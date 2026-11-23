@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_contract_view_form_payroll_upgrade" model="ir.ui.view">
+        <field name="name">hr.contract.form.jinasena.payroll.upgrade</field>
+        <field name="model">hr.contract</field>
+        <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="(//field[@name='department_id'])[1]" position="after">
+                <field name="jin_division_plan_id" invisible="1"/>
+                <field name="jin_division_id" options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
