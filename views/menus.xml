@@ -6,4 +6,26 @@
               action="action_employee_movement"
               sequence="20"
               groups="hr.group_hr_user"/>
+
+    <menuitem id="menu_attendance_jinasena" name="Processing"
+              parent="hr_attendance.menu_hr_attendance_root" sequence="15"
+              groups="hr_attendance.group_hr_attendance_officer"/>
+    <menuitem id="menu_punch_import" name="Punch Imports" parent="menu_attendance_jinasena"
+              action="action_punch_import" sequence="10"/>
+    <menuitem id="menu_attendance_exception" name="Exceptions" parent="menu_attendance_jinasena"
+              action="action_attendance_exception" sequence="20"/>
+    <menuitem id="menu_attendance_amendment" name="Corrections" parent="menu_attendance_jinasena"
+              action="action_attendance_amendment" sequence="30"/>
+    <menuitem id="menu_my_attendance_amendment" name="My Corrections"
+              parent="hr_attendance.menu_hr_attendance_root" action="action_my_attendance_amendment"
+              sequence="16"/>
+    <menuitem id="menu_attendance_analysis" name="Attendance Analysis"
+              parent="hr_attendance.menu_hr_attendance_reporting" action="action_attendance_analysis"
+              sequence="50" groups="hr_attendance.group_hr_attendance_officer"/>
+    <menuitem id="menu_attendance_late_summary" name="Monthly Late Summary"
+              parent="hr_attendance.menu_hr_attendance_reporting" action="action_attendance_late_summary"
+              sequence="51" groups="hr_attendance.group_hr_attendance_officer"/>
+    <menuitem id="menu_attendance_exception_report" name="Exceptions"
+              parent="hr_attendance.menu_hr_attendance_reporting" action="action_attendance_exception"
+              sequence="52" groups="hr_attendance.group_hr_attendance_officer"/>
 </odoo>

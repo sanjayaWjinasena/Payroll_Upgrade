@@ -16,3 +16,14 @@ class ResConfigSettings(models.TransientModel):
         related='company_id.jin_contract_end_lead_days', readonly=False)
     jin_digest_channel_id = fields.Many2one(
         related='company_id.jin_digest_channel_id', readonly=False)
+    jin_punch_key = fields.Selection(related='company_id.jin_punch_key', readonly=False)
+    jin_punch_tz = fields.Char(related='company_id.jin_punch_tz', readonly=False)
+    jin_ot_tag_ids = fields.Many2many(related='company_id.jin_ot_tag_ids', readonly=False)
+    jin_ot_requires_approval = fields.Boolean(
+        related='company_id.jin_ot_requires_approval', readonly=False)
+    jin_ot_multiplier = fields.Float(related='company_id.jin_ot_multiplier', readonly=False)
+    jin_holiday_full_day = fields.Boolean(
+        related='company_id.jin_holiday_full_day', readonly=False)
+    jin_nopay_input_code = fields.Char(
+        related='company_id.jin_nopay_input_code', readonly=False)
+    jin_nopay_divisor = fields.Float(related='company_id.jin_nopay_divisor', readonly=False)

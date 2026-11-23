@@ -1,3 +1,9 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_jin_employee_dependant_user,jin.employee.dependant user,model_jin_employee_dependant,hr.group_hr_user,1,1,1,1
 access_jin_employee_movement_user,jin.employee.movement user,model_jin_employee_movement,hr.group_hr_user,1,1,1,1
+access_jin_punch_import_officer,jin.attendance.punch.import officer,model_jin_attendance_punch_import,hr_attendance.group_hr_attendance_officer,1,1,1,1
+access_jin_punch_officer,jin.attendance.punch officer,model_jin_attendance_punch,hr_attendance.group_hr_attendance_officer,1,1,1,1
+access_jin_exception_officer,jin.attendance.exception officer,model_jin_attendance_exception,hr_attendance.group_hr_attendance_officer,1,1,1,1
+access_jin_exception_user,jin.attendance.exception user,model_jin_attendance_exception,base.group_user,1,0,0,0
+access_jin_amendment_officer,jin.attendance.amendment officer,model_jin_attendance_amendment,hr_attendance.group_hr_attendance_officer,1,1,1,1
+access_jin_amendment_user,jin.attendance.amendment user,model_jin_attendance_amendment,base.group_user,1,1,1,0

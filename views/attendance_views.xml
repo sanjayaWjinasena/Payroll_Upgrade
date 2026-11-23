@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Punch imports -->
+    <record id="view_punch_import_form" model="ir.ui.view">
+        <field name="name">jin.attendance.punch.import.form</field>
+        <field name="model">jin.attendance.punch.import</field>
+        <field name="arch" type="xml">
+            <form string="Punch Import">
+                <header>
+                    <button name="action_load" type="object" string="Load File" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_process" type="object" string="Make Attendances"
+                            class="btn-primary" invisible="state != 'loaded'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_punches" type="object" class="oe_stat_button" icon="fa-clock-o">
+                            <field name="punch_count" widget="statinfo" string="Punches"/>
+                        </button>
+                        <button name="action_view_attendances" type="object" class="oe_stat_button" icon="fa-calendar-check-o">
+                            <field name="attendance_count" widget="statinfo" string="Attendances"/>
+                        </button>
+                        <button name="action_view_exceptions" type="object" class="oe_stat_button" icon="fa-exclamation-triangle">
+                            <field name="exception_count" widget="statinfo" string="Exceptions"/>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <field name="import_file" filename="import_filename" invisible="state != 'draft'"/>
+                        <field name="import_filename" invisible="1"/>
+                        <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                    </group>
+                    <div class="text-muted" invisible="state != 'draft'">
+                        CSV or Excel with a header row: an employee code column (Code / Badge ID /
+                        EPF No) and either one DateTime column or Date + Clock columns. A Device
+                        column is optional. Times are read in the time zone set in Settings.
+                    </div>
+                    <field name="log" invisible="not log"/>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_punch_import_tree" model="ir.ui.view">
+        <field name="name">jin.attendance.punch.import.tree</field>
+        <field name="model">jin.attendance.punch.import</field>
+        <field name="arch" type="xml">
+            <tree string="Punch Imports">
+                <field name="name"/>
+                <field name="create_date"/>
+                <field name="punch_count"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'processed'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_punch_import" model="ir.actions.act_window">
+        <field name="name">Punch Imports</field>
+        <field name="res_model">jin.attendance.punch.import</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="view_punch_tree" model="ir.ui.view">
+        <field name="name">jin.attendance.punch.tree</field>
+        <field name="model">jin.attendance.punch</field>
+        <field name="arch" type="xml">
+            <tree string="Punches" create="0">
+                <field name="employee_id"/>
+                <field name="raw_code" optional="hide"/>
+                <field name="punch_time"/>
+                <field name="device" optional="show"/>
+                <field name="attendance_id" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'used'"
+                       decoration-danger="state == 'error'" decoration-muted="state == 'duplicate'"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Exceptions -->
+    <record id="view_attendance_exception_tree" model="ir.ui.view">
+        <field name="name">jin.attendance.exception.tree</field>
+        <field name="model">jin.attendance.exception</field>
+        <field name="arch" type="xml">
+            <tree string="Attendance Exceptions">
+                <field name="date"/>
+                <field name="employee_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="division_id" optional="hide"/>
+                <field name="exception_type"/>
+                <field name="note" optional="show"/>
+                <field name="company_id" column_invisible="True"/>
+                <field name="state" widget="badge" decoration-danger="state == 'open'"
+                       decoration-success="state == 'resolved'" decoration-muted="state == 'ignored'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_attendance_exception_form" model="ir.ui.view">
+        <field name="name">jin.attendance.exception.form</field>
+        <field name="model">jin.attendance.exception</field>
+        <field name="arch" type="xml">
+            <form string="Attendance Exception">
+                <header>
+                    <button name="action_request_amendment" type="object" string="Request Correction"
+                            class="btn-primary" invisible="state != 'open'"/>
+                    <button name="action_ignore" type="object" string="Excuse"
+                            invisible="state != 'open'" groups="hr_attendance.group_hr_attendance_officer"/>
+                    <button name="action_reopen" type="object" string="Reopen"
+                            invisible="state == 'open'" groups="hr_attendance.group_hr_attendance_officer"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="date"/>
+                            <field name="exception_type"/>
+                        </group>
+                        <group>
+                            <field name="punch_id"/>
+                            <field name="attendance_id"/>
+                            <field name="note"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="amendment_ids" readonly="1">
+                        <tree>
+                            <field name="name"/>
+                            <field name="requested_check_in"/>
+                            <field name="requested_check_out"/>
+                            <field name="state"/>
+                        </tree>
+                    </field>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_attendance_exception_search" model="ir.ui.view">
+        <field name="name">jin.attendance.exception.search</field>
+        <field name="model">jin.attendance.exception</field>
+        <field name="arch" type="xml">
+            <search string="Attendance Exceptions">
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="division_id"/>
+                <filter name="open" string="Open" domain="[('state', '=', 'open')]"/>
+                <separator/>
+                <filter name="absent" string="Absent" domain="[('exception_type', '=', 'absent')]"/>
+                <filter name="missing" string="Missing Punch"
+                        domain="[('exception_type', 'in', ('missing_in', 'missing_out'))]"/>
+                <filter name="invalid" string="Invalid Shift" domain="[('exception_type', '=', 'invalid_shift')]"/>
+                <separator/>
+                <filter name="date" string="Date" date="date"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_type" string="Type" context="{'group_by': 'exception_type'}"/>
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_attendance_exception_pivot" model="ir.ui.view">
+        <field name="name">jin.attendance.exception.pivot</field>
+        <field name="model">jin.attendance.exception</field>
+        <field name="arch" type="xml">
+            <pivot string="Exceptions">
+                <field name="employee_id" type="row"/>
+                <field name="exception_type" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_attendance_exception" model="ir.actions.act_window">
+        <field name="name">Attendance Exceptions</field>
+        <field name="res_model">jin.attendance.exception</field>
+        <field name="view_mode">tree,pivot,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+    </record>
+
+    <!-- Amendments -->
+    <record id="view_attendance_amendment_form" model="ir.ui.view">
+        <field name="name">jin.attendance.amendment.form</field>
+        <field name="model">jin.attendance.amendment</field>
+        <field name="arch" type="xml">
+            <form string="Attendance Correction">
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                            invisible="state != 'submitted' or not can_approve"/>
+                    <button name="action_reject" type="object" string="Reject"
+                            invisible="state != 'submitted' or not can_approve"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="state != 'rejected'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="state != 'draft'"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="attendance_id" readonly="state != 'draft'"/>
+                            <field name="exception_id" invisible="not exception_id"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="can_approve" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="requested_check_in" readonly="state != 'draft'"/>
+                            <field name="requested_check_out" readonly="state != 'draft'"/>
+                            <field name="old_check_in" invisible="not old_check_in"/>
+                            <field name="old_check_out" invisible="not old_check_out"/>
+                            <field name="approved_by" invisible="not approved_by"/>
+                        </group>
+                    </group>
+                    <field name="reason" placeholder="Why does the attendance need correcting?"
+                           readonly="state != 'draft'"/>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_attendance_amendment_tree" model="ir.ui.view">
+        <field name="name">jin.attendance.amendment.tree</field>
+        <field name="model">jin.attendance.amendment</field>
+        <field name="arch" type="xml">
+            <tree string="Attendance Corrections">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="date"/>
+                <field name="requested_check_in"/>
+                <field name="requested_check_out"/>
+                <field name="company_id" column_invisible="True"/>
+                <field name="state" widget="badge" decoration-info="state == 'submitted'"
+                       decoration-success="state == 'approved'" decoration-danger="state == 'rejected'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_attendance_amendment_search" model="ir.ui.view">
+        <field name="name">jin.attendance.amendment.search</field>
+        <field name="model">jin.attendance.amendment</field>
+        <field name="arch" type="xml">
+            <search string="Attendance Corrections">
+                <field name="employee_id"/>
+                <filter name="mine" string="My Requests" domain="[('employee_id.user_id', '=', uid)]"/>
+                <filter name="to_approve" string="To Approve" domain="[('state', '=', 'submitted')]"/>
+                <filter name="date" string="Date" date="date"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_attendance_amendment" model="ir.actions.act_window">
+        <field name="name">Attendance Corrections</field>
+        <field name="res_model">jin.attendance.amendment</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_to_approve': 1}</field>
+    </record>
+
+    <record id="action_my_attendance_amendment" model="ir.actions.act_window">
+        <field name="name">My Attendance Corrections</field>
+        <field name="res_model">jin.attendance.amendment</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('employee_id.user_id', '=', uid)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Ask for a correction of your in / out time</p>
+            <p>Your attendance manager approves it and the attendance is updated.</p>
+        </field>
+    </record>
+
+    <!-- hr.attendance -->
+    <record id="view_attendance_tree_payroll_upgrade" model="ir.ui.view">
+        <field name="name">hr.attendance.tree.jinasena.payroll.upgrade</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.view_attendance_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='worked_hours']" position="after">
+                <field name="jin_work_date" optional="hide"/>
+                <field name="jin_day_type" optional="show"/>
+                <field name="jin_late_minutes" optional="show"/>
+                <field name="jin_early_minutes" optional="show"/>
+                <field name="jin_ot_hours" optional="show"/>
+                <field name="jin_holiday_hours" optional="hide"/>
+                <field name="jin_amended" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_attendance_filter_payroll_upgrade" model="ir.ui.view">
+        <field name="name">hr.attendance.search.jinasena.payroll.upgrade</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.hr_attendance_view_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='errors']" position="after">
+                <separator/>
+                <filter name="jin_late" string="Late" domain="[('jin_late_minutes', '&gt;', 0)]"/>
+                <filter name="jin_early" string="Early Out" domain="[('jin_early_minutes', '&gt;', 0)]"/>
+                <filter name="jin_ot" string="Overtime" domain="[('jin_ot_hours', '&gt;', 0)]"/>
+                <filter name="jin_holiday" string="Holiday Work" domain="[('jin_holiday_hours', '&gt;', 0)]"/>
+                <filter name="jin_amended" string="Amended" domain="[('jin_amended', '=', True)]"/>
+                <filter name="jin_work_date" string="Work Date" date="jin_work_date"/>
+            </xpath>
+            <xpath expr="//field[@name='department_id']" position="after">
+                <field name="jin_division_id"/>
+                <field name="jin_job_id"/>
+            </xpath>
+            <xpath expr="//filter[@name='employee']" position="after">
+                <filter name="jin_group_division" string="Division" context="{'group_by': 'jin_division_id'}"/>
+                <filter name="jin_group_day_type" string="Day Type" context="{'group_by': 'jin_day_type'}"/>
+                <filter name="jin_group_work_month" string="Work Month" context="{'group_by': 'jin_work_date:month'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_attendance_pivot_payroll_upgrade" model="ir.ui.view">
+        <field name="name">hr.attendance.pivot.jinasena</field>
+        <field name="model">hr.attendance</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <pivot string="Attendance Analysis">
+                <field name="employee_id" type="row"/>
+                <field name="jin_work_date" interval="month" type="col"/>
+                <field name="worked_hours" type="measure"/>
+                <field name="jin_late_minutes" type="measure"/>
+                <field name="jin_early_minutes" type="measure"/>
+                <field name="jin_ot_hours" type="measure"/>
+                <field name="jin_holiday_hours" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_attendance_late_pivot" model="ir.ui.view">
+        <field name="name">hr.attendance.pivot.jinasena.late</field>
+        <field name="model">hr.attendance</field>
+        <field name="priority">91</field>
+        <field name="arch" type="xml">
+            <pivot string="Monthly Late Summary">
+                <field name="employee_id" type="row"/>
+                <field name="jin_work_date" interval="month" type="col"/>
+                <field name="jin_late_minutes" type="measure"/>
+                <field name="jin_early_minutes" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_attendance_analysis" model="ir.actions.act_window">
+        <field name="name">Attendance Analysis</field>
+        <field name="res_model">hr.attendance</field>
+        <field name="view_mode">pivot,tree,graph</field>
+        <field name="view_id" ref="view_attendance_pivot_payroll_upgrade"/>
+    </record>
+
+    <record id="action_attendance_late_summary" model="ir.actions.act_window">
+        <field name="name">Monthly Late Summary</field>
+        <field name="res_model">hr.attendance</field>
+        <field name="view_mode">pivot,tree</field>
+        <field name="view_id" ref="view_attendance_late_pivot"/>
+        <field name="domain">['|', ('jin_late_minutes', '&gt;', 0), ('jin_early_minutes', '&gt;', 0)]</field>
+    </record>
+
+    <!-- Working schedule: grace and minimum OT -->
+    <record id="resource_calendar_form_payroll_upgrade" model="ir.ui.view">
+        <field name="name">resource.calendar.form.jinasena.payroll.upgrade</field>
+        <field name="model">resource.calendar</field>
+        <field name="inherit_id" ref="resource.resource_calendar_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='hours_per_day']" position="after">
+                <field name="jin_grace_minutes"/>
+                <field name="jin_min_ot_minutes"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Public holidays: type and multiplier -->
+    <record id="resource_calendar_leave_tree_payroll_upgrade" model="ir.ui.view">
+        <field name="name">resource.calendar.leaves.tree.jinasena.payroll.upgrade</field>
+        <field name="model">resource.calendar.leaves</field>
+        <field name="inherit_id" ref="resource.resource_calendar_leave_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='date_to']" position="after">
+                <field name="jin_holiday_type" optional="show"/>
+                <field name="jin_pay_multiplier" optional="show" invisible="not jin_holiday_type"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Time off type: short leave flag -->
+    <record id="edit_holiday_status_form_payroll_upgrade" model="ir.ui.view">
+        <field name="name">hr.leave.type.form.jinasena.payroll.upgrade</field>
+        <field name="model">hr.leave.type</field>
+        <field name="inherit_id" ref="hr_holidays.edit_holiday_status_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='request_unit']" position="after">
+                <field name="jin_is_short_leave"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- OT Sheet: generate from attendance -->
+    <record id="view_hr_ot_sheet_form_payroll_upgrade" model="ir.ui.view">
+        <field name="name">hr.ot.sheet.form.jinasena.payroll.upgrade</field>
+        <field name="model">hr.ot.sheet</field>
+        <field name="inherit_id" ref="hr_ot_sheet.view_hr_ot_sheet_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_import_excel']" position="before">
+                <button name="action_jin_generate_from_attendance" type="object"
+                        string="Generate from Attendance" class="btn-secondary"
+                        invisible="state != 'draft'"
+                        confirm="Replace the lines generated earlier with the totals from this month's attendance?"/>
+            </xpath>
+            <xpath expr="//sheet/group" position="inside">
+                <field name="jin_nopay_import_id" invisible="not jin_nopay_import_id"/>
+                <field name="jin_warning" invisible="not jin_warning"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -5,3 +5,11 @@ from . import hr_contract
 from . import employee_dependant
 from . import employee_movement
 from . import hr_alerts
+from . import resource_calendar
+from . import hr_leave_type
+from . import attendance_schedule
+from . import hr_attendance
+from . import attendance_punch
+from . import attendance_exception
+from . import attendance_amendment
+from . import ot_sheet

@@ -30,6 +30,37 @@
                         <field name="jin_digest_channel_id" options="{'no_create': True}"/>
                     </setting>
                 </block>
+                <block title="Jinasena: Attendance and Overtime" name="jin_payroll_upgrade_attendance">
+                    <setting string="Punch files" help="Employee code and time zone used when reading punch files">
+                        <div class="row">
+                            <label for="jin_punch_key" class="col-6"/>
+                            <field name="jin_punch_key" class="col-6"/>
+                            <label for="jin_punch_tz" class="col-6"/>
+                            <field name="jin_punch_tz" class="col-6"/>
+                        </div>
+                    </setting>
+                    <setting string="Overtime" help="Who earns OT and whether it must be approved">
+                        <div class="row">
+                            <label for="jin_ot_tag_ids" class="col-6"/>
+                            <field name="jin_ot_tag_ids" widget="many2many_tags" class="col-6"/>
+                            <label for="jin_ot_requires_approval" class="col-6"/>
+                            <field name="jin_ot_requires_approval" class="col-6"/>
+                            <label for="jin_ot_multiplier" class="col-6"/>
+                            <field name="jin_ot_multiplier" class="col-6"/>
+                        </div>
+                    </setting>
+                    <setting string="Holiday work" help="Multipliers are set per holiday in Time Off / Public Holidays">
+                        <field name="jin_holiday_full_day"/>
+                    </setting>
+                    <setting string="No Pay" help="Absent days become a No Pay payroll input">
+                        <div class="row">
+                            <label for="jin_nopay_input_code" class="col-6"/>
+                            <field name="jin_nopay_input_code" class="col-6"/>
+                            <label for="jin_nopay_divisor" class="col-6"/>
+                            <field name="jin_nopay_divisor" class="col-6"/>
+                        </div>
+                    </setting>
+                </block>
             </xpath>
         </field>
     </record>

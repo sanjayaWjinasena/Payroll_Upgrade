@@ -14,3 +14,31 @@ class ResCompany(models.Model):
     jin_digest_channel_id = fields.Many2one(
         'discuss.channel', string='HR Digest Channel',
         help='Weekly birthdays and service anniversaries are posted here.')
+
+    # Phase 2: attendance
+    jin_punch_key = fields.Selection(
+        [('barcode', 'Badge ID'), ('epf', 'EPF No')], string='Punch Employee Code',
+        default='barcode', help='Employee field matched against the code in punch files.')
+    jin_punch_tz = fields.Char(
+        string='Punch File Time Zone', default='Asia/Colombo',
+        help='Time zone of the date-times in punch files.')
+    jin_ot_tag_ids = fields.Many2many(
+        'hr.employee.category', 'jin_company_ot_tag_rel', 'company_id', 'tag_id',
+        string='OT-eligible Tags', help='Only employees with one of these tags earn overtime. '
+        'Empty = everyone.')
+    jin_ot_requires_approval = fields.Boolean(
+        string='Only Approved OT', default=True,
+        help='Only attendances marked "OT Approved" count towards normal overtime.')
+    jin_ot_multiplier = fields.Float(
+        string='OT Rate Multiplier', default=1.5,
+        help='How many times the hourly wage the employee OT Rate is. Used to turn '
+             'holiday pay multipliers into OT Sheet holiday hours.')
+    jin_holiday_full_day = fields.Boolean(
+        string='Holiday Work Counts as Full Day', default=True,
+        help='Any work on a holiday is paid as at least the full scheduled day.')
+    jin_nopay_input_code = fields.Char(
+        string='No Pay Input Code', default='NPS',
+        help='Payslip input type code used for absent days.')
+    jin_nopay_divisor = fields.Float(
+        string='Days per Month for No Pay', default=30.0,
+        help='Daily rate for No Pay = contract wage / this number.')

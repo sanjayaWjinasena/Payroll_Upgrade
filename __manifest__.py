@@ -1,9 +1,12 @@
 {
     'name': 'Jinasena Payroll Upgrade',
-    'version': '17.0.1.0.0',
+    'version': '17.0.2.0.0',
     'category': 'Human Resources/Employees',
     'summary': 'Closes the DMS vs Odoo 17 HR/Payroll gaps (phase 1: employee master)',
     'description': """
+Phase 2, attendance: punch import and pairing, late / early / OT / holiday rules,
+exception queue, correction requests, OT Sheet generation, attendance reports.
+
 Phase 1, employee master:
 - Division (analytic account of the Department plan) on employee and contract
 - NIC type (old / new) computed from the identification number
@@ -14,7 +17,9 @@ Phase 1, employee master:
 """,
     'author': 'Jinasena',
     'license': 'LGPL-3',
-    'depends': ['hr_contract', 'analytic', 'mail', 'BugFix-HR'],
+    'depends': ['hr_contract', 'analytic', 'mail', 'hr_attendance', 'hr_holidays', 'planning',
+                'hr_payroll', 'hr_ot_sheet', 'payroll_imports', 'BugFix-HR'],
+    'external_dependencies': {'python': ['openpyxl']},
     'data': [
         'security/ir.model.access.csv',
         'security/security.xml',
@@ -23,6 +28,7 @@ Phase 1, employee master:
         'views/employee_movement_views.xml',
         'views/hr_employee_views.xml',
         'views/hr_contract_views.xml',
+        'views/attendance_views.xml',
         'views/res_config_settings_views.xml',
         'views/menus.xml',
     ],
