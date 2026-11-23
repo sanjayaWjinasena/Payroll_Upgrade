@@ -14,3 +14,4 @@ from . import attendance_exception
 from . import attendance_amendment
 from . import ot_sheet
 from . import lieu_leave
+from . import payroll_reports

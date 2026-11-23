@@ -1,9 +1,13 @@
 {
     'name': 'Jinasena Payroll Upgrade',
-    'version': '17.0.3.0.0',
+    'version': '17.0.4.0.0',
     'category': 'Human Resources/Employees',
-    'summary': 'Closes the DMS vs Odoo 17 HR/Payroll gaps (phase 1: employee master)',
+    'summary': 'Closes the DMS vs Odoo 17 HR/Payroll gaps: employee master, attendance, leave, payroll reports',
     'description': """
+Phase 4, payroll and reports: gratuity (amount, provision, payroll import),
+T-10 certificates and T-9 schedule, annual payroll history card, monthly
+attendance register, new joiner / leaver / increment lists, headcount pivot.
+
 Phase 3, leave: allowed tags per time off type, short leave limits, first-year
 pro-rata annual leave, lieu leave for holiday work.
 
@@ -32,6 +36,8 @@ Phase 1, employee master:
         'views/hr_employee_views.xml',
         'views/hr_contract_views.xml',
         'views/attendance_views.xml',
+        'views/payroll_report_views.xml',
+        'reports/payroll_reports.xml',
         'views/res_config_settings_views.xml',
         'views/menus.xml',
     ],

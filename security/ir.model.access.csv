@@ -7,3 +7,8 @@ access_jin_exception_officer,jin.attendance.exception officer,model_jin_attendan
 access_jin_exception_user,jin.attendance.exception user,model_jin_attendance_exception,base.group_user,1,0,0,0
 access_jin_amendment_officer,jin.attendance.amendment officer,model_jin_attendance_amendment,hr_attendance.group_hr_attendance_officer,1,1,1,1
 access_jin_amendment_user,jin.attendance.amendment user,model_jin_attendance_amendment,base.group_user,1,1,1,0
+access_jin_gratuity_provision,jin.gratuity.provision,model_jin_gratuity_provision,hr_payroll.group_hr_payroll_user,1,1,1,1
+access_jin_gratuity_provision_line,jin.gratuity.provision.line,model_jin_gratuity_provision_line,hr_payroll.group_hr_payroll_user,1,1,1,1
+access_jin_tax_certificate_wizard,jin.tax.certificate.wizard,model_jin_tax_certificate_wizard,hr_payroll.group_hr_payroll_user,1,1,1,1
+access_jin_history_card_wizard,jin.history.card.wizard,model_jin_history_card_wizard,hr_payroll.group_hr_payroll_user,1,1,1,1
+access_jin_attendance_register_wizard,jin.attendance.register.wizard,model_jin_attendance_register_wizard,hr_attendance.group_hr_attendance_officer,1,1,1,1

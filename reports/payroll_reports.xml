@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_t10" model="ir.actions.report">
+        <field name="name">T-10 Certificate</field>
+        <field name="model">jin.tax.certificate.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">Jinasena_Payroll_Upgrade.report_t10</field>
+        <field name="report_file">Jinasena_Payroll_Upgrade.report_t10</field>
+    </record>
+    <record id="action_report_t9" model="ir.actions.report">
+        <field name="name">T-9 Schedule</field>
+        <field name="model">jin.tax.certificate.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">Jinasena_Payroll_Upgrade.report_t9</field>
+        <field name="report_file">Jinasena_Payroll_Upgrade.report_t9</field>
+    </record>
+    <record id="action_report_history_card" model="ir.actions.report">
+        <field name="name">Annual History Card</field>
+        <field name="model">jin.history.card.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">Jinasena_Payroll_Upgrade.report_history_card</field>
+        <field name="report_file">Jinasena_Payroll_Upgrade.report_history_card</field>
+    </record>
+    <record id="action_report_attendance_register" model="ir.actions.report">
+        <field name="name">Monthly Attendance Register</field>
+        <field name="model">jin.attendance.register.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">Jinasena_Payroll_Upgrade.report_attendance_register</field>
+        <field name="report_file">Jinasena_Payroll_Upgrade.report_attendance_register</field>
+    </record>
+
+    <template id="report_t10">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="wiz">
+                <t t-foreach="wiz._rows()" t-as="row">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <h3 class="text-center">Certificate of Income Tax Deducted (T-10)</h3>
+                            <p class="text-center">Year of Assessment
+                                <span t-out="wiz.year"/>/<span t-out="wiz.year + 1"/>
+                                (1 April <span t-out="wiz.year"/> to 31 March <span t-out="wiz.year + 1"/>)</p>
+                            <table class="table table-sm table-borderless mt-4">
+                                <tr><td style="width:45%">Employer</td><td><span t-out="wiz.company_id.name"/></td></tr>
+                                <tr><td>Employer TIN</td><td><span t-out="wiz.company_id.vat or ''"/></td></tr>
+                                <tr><td>Employee</td><td><span t-out="row['employee'].name"/></td></tr>
+                                <tr><td>NIC</td><td><span t-out="row['employee'].identification_id or ''"/></td></tr>
+                                <tr><td>EPF No</td><td><span t-out="row['employee'].x_studio_epf_no or ''"/></td></tr>
+                                <tr><td>Months paid</td><td><span t-out="row['months']"/></td></tr>
+                                <tr><td>Total remuneration</td>
+                                    <td><span t-out="row['gross']" t-options="{'widget': 'monetary', 'display_currency': wiz.company_id.currency_id}"/></td></tr>
+                                <tr><td>Income tax (PAYE / APIT) deducted</td>
+                                    <td><strong><span t-out="row['tax']" t-options="{'widget': 'monetary', 'display_currency': wiz.company_id.currency_id}"/></strong></td></tr>
+                            </table>
+                            <p class="mt-5">I certify that the above particulars are correct.</p>
+                            <p class="mt-5">.................................................<br/>Authorised signatory, <span t-out="wiz.company_id.name"/></p>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_t9">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="wiz">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h3>Schedule of Employees (T-9), Year of Assessment
+                            <span t-out="wiz.year"/>/<span t-out="wiz.year + 1"/></h3>
+                        <p>Employer: <span t-out="wiz.company_id.name"/>, TIN <span t-out="wiz.company_id.vat or ''"/></p>
+                        <t t-set="rows" t-value="wiz._rows()"/>
+                        <table class="table table-sm">
+                            <thead><tr><th>#</th><th>Employee</th><th>NIC</th><th>EPF No</th>
+                                <th class="text-end">Months</th><th class="text-end">Remuneration</th>
+                                <th class="text-end">Tax Deducted</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="rows" t-as="row">
+                                    <td><span t-out="row_index + 1"/></td>
+                                    <td><span t-out="row['employee'].name"/></td>
+                                    <td><span t-out="row['employee'].identification_id or ''"/></td>
+                                    <td><span t-out="row['employee'].x_studio_epf_no or ''"/></td>
+                                    <td class="text-end"><span t-out="row['months']"/></td>
+                                    <td class="text-end"><span t-out="row['gross']" t-options="{'widget': 'float', 'precision': 2}"/></td>
+                                    <td class="text-end"><span t-out="row['tax']" t-options="{'widget': 'float', 'precision': 2}"/></td>
+                                </tr>
+                                <tr class="fw-bold">
+                                    <td colspan="5">Total</td>
+                                    <td class="text-end"><span t-out="sum(r['gross'] for r in rows)" t-options="{'widget': 'float', 'precision': 2}"/></td>
+                                    <td class="text-end"><span t-out="sum(r['tax'] for r in rows)" t-options="{'widget': 'float', 'precision': 2}"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_history_card">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="wiz">
+                <t t-foreach="wiz._cards()" t-as="card">
+                    <t t-call="web.external_layout">
+                        <div class="page" style="font-size: 9px;">
+                            <h4>Payroll History Card <span t-out="wiz.year"/></h4>
+                            <p><strong t-out="card['employee'].name"/>,
+                                EPF <span t-out="card['employee'].x_studio_epf_no or '-'"/>,
+                                <span t-out="card['employee'].job_id.name or ''"/>,
+                                <span t-out="card['employee'].department_id.name or ''"/></p>
+                            <table class="table table-sm table-bordered">
+                                <thead><tr><th>Month</th>
+                                    <th t-foreach="card['codes']" t-as="c" class="text-end"><span t-out="c[1]"/></th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="card['months']" t-as="m">
+                                        <td><span t-out="m[0]"/></td>
+                                        <td t-foreach="card['codes']" t-as="c" class="text-end">
+                                            <span t-out="m[1].get(c[0], 0.0)" t-options="{'widget': 'float', 'precision': 2}"/></td>
+                                    </tr>
+                                    <tr class="fw-bold"><td>Total</td>
+                                        <td t-foreach="card['codes']" t-as="c" class="text-end">
+                                            <span t-out="card['totals'].get(c[0], 0.0)" t-options="{'widget': 'float', 'precision': 2}"/></td></tr>
+                                </tbody>
+                            </table>
+                            <p t-if="not card['months']">No validated payslips in this year.</p>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_attendance_register">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="wiz">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-size: 7px;">
+                        <h4>Attendance Register <span t-out="dict(wiz._fields['month'].selection).get(wiz.month)"/> <span t-out="wiz.year"/></h4>
+                        <p>P present, L late, A absent, LV time off, H holiday, HW worked on holiday, M missing punch, OFF off day</p>
+                        <t t-set="days" t-value="wiz._days()"/>
+                        <table class="table table-sm table-bordered">
+                            <thead><tr><th>Employee</th>
+                                <th t-foreach="days" t-as="d" class="text-center"><span t-out="d.day"/></th>
+                                <th>P</th><th>L</th><th>A</th><th>LV</th><th>Late min</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="wiz._register()" t-as="row">
+                                    <td><span t-out="row['employee'].name"/></td>
+                                    <t t-foreach="row['cells']" t-as="cell">
+                                        <td t-if="cell in ('A', 'M')" class="text-center text-danger"><span t-out="cell"/></td>
+                                        <td t-else="" class="text-center"><span t-out="cell"/></td>
+                                    </t>
+                                    <td><span t-out="row['summary'].get('P', 0) + row['summary'].get('HW', 0)"/></td>
+                                    <td><span t-out="row['summary'].get('L', 0)"/></td>
+                                    <td><span t-out="row['summary'].get('A', 0)"/></td>
+                                    <td><span t-out="row['summary'].get('LV', 0)"/></td>
+                                    <td><span t-out="row['late']"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

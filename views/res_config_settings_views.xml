@@ -69,6 +69,19 @@
                         </div>
                     </setting>
                 </block>
+                <block title="Jinasena: Payroll Reports" name="jin_payroll_upgrade_payroll">
+                    <setting string="Gratuity" help="Half a month's wage per completed year once this many years are served">
+                        <field name="jin_gratuity_min_years"/>
+                    </setting>
+                    <setting string="Tax reports (T-10 / T-9)" help="Salary rule codes summed from validated payslips">
+                        <div class="row">
+                            <label for="jin_gross_rule_code" class="col-6"/>
+                            <field name="jin_gross_rule_code" class="col-6"/>
+                            <label for="jin_tax_rule_code" class="col-6"/>
+                            <field name="jin_tax_rule_code" class="col-6"/>
+                        </div>
+                    </setting>
+                </block>
             </xpath>
         </field>
     </record>
