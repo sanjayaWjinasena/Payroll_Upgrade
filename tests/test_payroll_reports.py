@@ -76,7 +76,7 @@ class TestPayrollReports(TestAttendance):
         wizard = self.env["jin.attendance.register.wizard"].create(
             {"month": "11", "year": 2026}
         )
-        row = [r for r in wizard._register() if r["employee"] == self.employee][0]
+        row = next(r for r in wizard._register() if r["employee"] == self.employee)
         self.assertEqual(row["cells"][15], "L")  # 16 Nov
         self.assertEqual(row["cells"][16], "P")  # 17 Nov
         self.assertEqual(row["cells"][17], "A")  # 18 Nov

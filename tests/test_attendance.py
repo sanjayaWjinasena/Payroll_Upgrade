@@ -38,7 +38,7 @@ class TestAttendance(PayrollUpgradeCase):
                         0,
                         0,
                         {
-                            "name": "d%s%s" % (d, p),
+                            "name": f"d{d}{p}",
                             "dayofweek": str(d),
                             "hour_from": f,
                             "hour_to": t,

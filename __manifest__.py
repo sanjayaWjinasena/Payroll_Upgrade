@@ -1,8 +1,11 @@
 {
     "name": "Jinasena Payroll Upgrade",
-    "version": "17.0.4.0.0",
+    "version": "17.0.4.0.1",
     "category": "Human Resources/Employees",
-    "summary": "Closes the DMS vs Odoo 17 HR/Payroll gaps: employee master, attendance, leave, payroll reports",
+    "summary": (
+        "Closes the DMS vs Odoo 17 HR/Payroll gaps: employee master, "
+        "attendance, leave, payroll reports"
+    ),
     "description": """
 Phase 4, payroll and reports: gratuity (amount, provision, payroll import),
 T-10 certificates and T-9 schedule, annual payroll history card, monthly

@@ -331,8 +331,9 @@ class EmployeeMovement(models.Model):
                 result = contract.copy(
                     dict(
                         contract_vals,
-                        name="%s - %s"
-                        % (movement.employee_id.name, movement.new_job_id.name),
+                        name=(
+                            f"{movement.employee_id.name} - {movement.new_job_id.name}"
+                        ),
                         date_start=eff,
                         date_end=end,
                     )

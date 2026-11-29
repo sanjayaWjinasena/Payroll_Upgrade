@@ -20,7 +20,9 @@ class HrLeaveType(models.Model):
         "leave_type_id",
         "tag_id",
         string="Allowed Employee Tags",
-        help="Only employees with one of these tags may take this time off. Empty = all.",
+        help=(
+            "Only employees with one of these tags may take this time off. Empty = all."
+        ),
     )
     jin_is_prorata = fields.Boolean(
         string="First-Year Pro-Rata",

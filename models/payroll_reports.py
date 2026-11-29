@@ -128,7 +128,9 @@ class GratuityProvision(models.TransientModel):
     total = fields.Monetary(compute="_compute_total")
     include_under_minimum = fields.Boolean(
         string="Include employees under the minimum years",
-        help="Show the accrued (not yet payable) gratuity of everyone, for provisioning.",
+        help=(
+            "Show the accrued (not yet payable) gratuity of everyone, for provisioning."
+        ),
     )
 
     @api.depends("line_ids.amount")
@@ -336,7 +338,8 @@ class AttendanceRegisterWizard(models.TransientModel):
         ]
 
     def _register(self):
-        """[{'employee', 'cells': [code per day], 'summary': {code: count}, 'late': min}]
+        """[{'employee', 'cells': [code per day], 'summary': {code: count}, 'late':
+        min}]
         Codes: P present, L late, A absent, LV time off, H holiday, HW holiday worked,
         OFF off day, M missing punch, '' not scheduled / not employed."""
         self.ensure_one()

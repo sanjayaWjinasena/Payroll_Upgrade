@@ -76,7 +76,10 @@ class ResCompany(models.Model):
     jin_lieu_leave_type_id = fields.Many2one(
         "hr.leave.type",
         string="Lieu Leave Type",
-        help="Time off type allocated (1 day) for holiday work by lieu-category employees.",
+        help=(
+            "Time off type allocated (1 day) for holiday work by "
+            "lieu-category employees."
+        ),
     )
     jin_lieu_tag_ids = fields.Many2many(
         "hr.employee.category",
@@ -84,5 +87,8 @@ class ResCompany(models.Model):
         "company_id",
         "tag_id",
         string="Lieu Leave Tags",
-        help="Employees with these tags get lieu leave for holiday work instead of holiday OT.",
+        help=(
+            "Employees with these tags get lieu leave for holiday work "
+            "instead of holiday OT."
+        ),
     )

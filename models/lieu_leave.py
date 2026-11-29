@@ -32,7 +32,9 @@ class HrAttendance(models.Model):
                     "name": _("Lieu leave for work on %s", day),
                     "holiday_type": "employee",
                     "employee_id": attendance.employee_id.id,
-                    "holiday_status_id": attendance.employee_id.company_id.jin_lieu_leave_type_id.id,
+                    "holiday_status_id": (
+                        attendance.employee_id.company_id.jin_lieu_leave_type_id.id
+                    ),
                     "number_of_days": 1,
                     "date_from": day,
                     "date_to": date(day.year, 12, 31),

@@ -13,7 +13,8 @@ class HrAttendance(models.Model):
         compute="_compute_jin_rules",
         store=True,
         index=True,
-        help="Local date of the shift this attendance belongs to (night shifts keep the "
+        help="Local date of the shift this attendance belongs to (night "
+        "shifts keep the "
         "date they started).",
     )
     jin_scheduled_start = fields.Datetime(

@@ -202,9 +202,7 @@ class AttendancePunchImport(models.Model):
                 if cols["datetime"] is not None:
                     local = parse_datetime(row[cols["datetime"]])
                 else:
-                    local = parse_datetime(
-                        "%s %s" % (row[cols["date"]], row[cols["clock"]])
-                    )
+                    local = parse_datetime(f"{row[cols['date']]} {row[cols['clock']]}")
             except ValueError as err:
                 errors.append(
                     _(
@@ -328,9 +326,9 @@ class AttendancePunch(models.Model):
         Attendance = self.env["hr.attendance"].sudo()
         Exception_ = self.env["jin.attendance.exception"].sudo()
         for employee in self.employee_id:
-            punches = self.filtered(lambda p: p.employee_id == employee).sorted(
-                "punch_time"
-            )
+            punches = self.filtered(
+                lambda p, employee=employee: p.employee_id == employee
+            ).sorted("punch_time")
             if not punches:
                 continue
             first = employee._jin_local_date(punches[0].punch_time)

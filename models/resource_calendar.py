@@ -31,7 +31,8 @@ class ResourceCalendarLeaves(models.Model):
     jin_holiday_type = fields.Selection(
         HOLIDAY_TYPES,
         string="Holiday Type",
-        help="Set on company-wide holidays (Public Holidays menu). Work on these days is "
+        help="Set on company-wide holidays (Public Holidays menu). Work "
+        "on these days is "
         "paid as holiday work.",
     )
     jin_pay_multiplier = fields.Float(
