@@ -10,7 +10,7 @@ TRACKED = [
     ('division_id', 'jin_division_id', 'jin_division_id'),
     ('work_location_id', 'work_location_id', None),
     ('wage', None, 'wage'),
-    ('grade', None, 'x_studio_occupation_grade'),
+    ('grade', None, 'occupation_grade'),
 ]
 
 

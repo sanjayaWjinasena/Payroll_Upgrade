@@ -44,7 +44,7 @@
                                 <tr><td>Employer TIN</td><td><span t-out="wiz.company_id.vat or ''"/></td></tr>
                                 <tr><td>Employee</td><td><span t-out="row['employee'].name"/></td></tr>
                                 <tr><td>NIC</td><td><span t-out="row['employee'].identification_id or ''"/></td></tr>
-                                <tr><td>EPF No</td><td><span t-out="row['employee'].x_studio_epf_no or ''"/></td></tr>
+                                <tr><td>EPF No</td><td><span t-out="row['employee'].epf_no or ''"/></td></tr>
                                 <tr><td>Months paid</td><td><span t-out="row['months']"/></td></tr>
                                 <tr><td>Total remuneration</td>
                                     <td><span t-out="row['gross']" t-options="{'widget': 'monetary', 'display_currency': wiz.company_id.currency_id}"/></td></tr>
@@ -78,7 +78,7 @@
                                     <td><span t-out="row_index + 1"/></td>
                                     <td><span t-out="row['employee'].name"/></td>
                                     <td><span t-out="row['employee'].identification_id or ''"/></td>
-                                    <td><span t-out="row['employee'].x_studio_epf_no or ''"/></td>
+                                    <td><span t-out="row['employee'].epf_no or ''"/></td>
                                     <td class="text-end"><span t-out="row['months']"/></td>
                                     <td class="text-end"><span t-out="row['gross']" t-options="{'widget': 'float', 'precision': 2}"/></td>
                                     <td class="text-end"><span t-out="row['tax']" t-options="{'widget': 'float', 'precision': 2}"/></td>
@@ -104,7 +104,7 @@
                         <div class="page" style="font-size: 9px;">
                             <h4>Payroll History Card <span t-out="wiz.year"/></h4>
                             <p><strong t-out="card['employee'].name"/>,
-                                EPF <span t-out="card['employee'].x_studio_epf_no or '-'"/>,
+                                EPF <span t-out="card['employee'].epf_no or '-'"/>,
                                 <span t-out="card['employee'].job_id.name or ''"/>,
                                 <span t-out="card['employee'].department_id.name or ''"/></p>
                             <table class="table table-sm table-bordered">

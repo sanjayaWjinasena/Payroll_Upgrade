@@ -107,7 +107,7 @@ class AttendancePunchImport(models.Model):
         return cols
 
     def _employee_map(self):
-        field = 'x_studio_epf_no' if self.company_id.jin_punch_key == 'epf' else 'barcode'
+        field = 'epf_no' if self.company_id.jin_punch_key == 'epf' else 'barcode'
         employees = self.env['hr.employee'].search([
             ('company_id', '=', self.company_id.id), (field, '!=', False)])
         return {str(e[field]).strip(): e for e in employees}

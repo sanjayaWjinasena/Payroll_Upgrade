@@ -44,7 +44,7 @@ class HrOtSheet(models.Model):
         for att in attendances:
             row = totals[att.employee_id]
             if att.jin_ot_hours and (not company.jin_ot_requires_approval
-                                     or att.x_studio_ot_approved):
+                                     or att.ot_approved):
                 row['ot'] += att.jin_ot_hours
             if att.jin_holiday_hours and not att._jin_gets_lieu():
                 # OT Sheet pays holiday hours at the OT Rate (= ot_multiplier x hourly),

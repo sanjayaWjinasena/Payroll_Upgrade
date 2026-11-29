@@ -44,7 +44,7 @@ class TestMovement(PayrollUpgradeCase):
         self.assertEqual(new.job_id, self.job_b)
         self.assertEqual(new.wage, 150000)
         self.assertEqual(new.jin_division_id, self.div_sales)
-        self.assertEqual(new.x_studio_occupation_grade, 'Executive')
+        self.assertEqual(new.occupation_grade, 'Executive')
         self.assertEqual(self.employee.job_id, self.job_b)
         self.assertEqual(self.employee.jin_division_id, self.div_sales)
         self.assertEqual(self.employee.contract_id, new)

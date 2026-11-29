@@ -108,7 +108,7 @@ class TestAttendance(PayrollUpgradeCase):
         self.assertEqual(amendment.attendance_id.check_in, dt(MONDAY, 8))
 
     def test_ot_sheet_generation(self):
-        self.employee.write({'x_studio_ot_rate': 300.0, 'x_studio_employee_rate': 200.0})
+        self.employee.write({'ot_rate': 300.0, 'employee_rate': 200.0})
         self._att(dt(MONDAY, 8, 30), dt(MONDAY, 19, 0))            # 30 late, 2h OT
         self.env['resource.calendar.leaves'].create({
             'name': 'PU Holiday', 'date_from': dt(date(2026, 11, 18), 0),
