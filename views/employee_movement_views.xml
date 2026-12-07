@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_movement_form" model="ir.ui.view">
+        <field name="name">jin.employee.movement.form</field>
+        <field name="model">jin.employee.movement</field>
+        <field name="arch" type="xml">
+            <form string="Employee Movement">
+                <header>
+                    <button name="action_submit" type="object" string="Submit"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve"
+                            class="btn-primary" invisible="state != 'submitted'"
+                            groups="hr.group_hr_manager"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ('applied', 'cancel')"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,submitted,approved,applied"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_contract" type="object" class="oe_stat_button"
+                                icon="fa-file-text-o" invisible="not result_contract_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Contract</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="state != 'draft'"
+                                   options="{'no_create': True}"/>
+                            <field name="movement_type" readonly="state != 'draft'"/>
+                            <field name="effective_date" readonly="state not in ('draft', 'submitted')"/>
+                        </group>
+                        <group>
+                            <field name="contract_id"/>
+                            <field name="result_contract_id" invisible="not result_contract_id"/>
+                            <field name="submitted_by" invisible="not submitted_by"/>
+                            <field name="approved_by" invisible="not approved_by"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="division_plan_id" invisible="1"/>
+                            <field name="position_changed" invisible="1"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert"
+                         invisible="not position_changed or state in ('applied', 'cancel')">
+                        The job position changes: the running contract will be closed the day
+                        before the effective date and a new contract started.
+                    </div>
+                    <group string="Changes">
+                        <group string="Current">
+                            <field name="old_job_id"/>
+                            <field name="old_department_id"/>
+                            <field name="old_division_id"/>
+                            <field name="old_work_location_id"/>
+                            <field name="old_wage"/>
+                            <field name="old_grade"/>
+                        </group>
+                        <group string="New">
+                            <field name="new_job_id" readonly="state != 'draft'"
+                                   options="{'no_create': True}"/>
+                            <field name="new_department_id" readonly="state != 'draft'"
+                                   options="{'no_create': True}"/>
+                            <field name="new_division_id" readonly="state != 'draft'"
+                                   options="{'no_create': True}"/>
+                            <field name="new_work_location_id" readonly="state != 'draft'"
+                                   options="{'no_create': True}"/>
+                            <field name="new_wage" readonly="state != 'draft'"/>
+                            <field name="new_grade" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <field name="reason" placeholder="Reason for the movement..."
+                           readonly="state not in ('draft', 'submitted')"/>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_employee_movement_tree" model="ir.ui.view">
+        <field name="name">jin.employee.movement.tree</field>
+        <field name="model">jin.employee.movement</field>
+        <field name="arch" type="xml">
+            <tree string="Employee Movements">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="movement_type"/>
+                <field name="effective_date"/>
+                <field name="new_job_id" optional="show"/>
+                <field name="new_department_id" optional="hide"/>
+                <field name="new_division_id" optional="hide"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="new_wage" optional="show"/>
+                <field name="company_id" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'applied'"
+                       decoration-info="state in ('submitted', 'approved')"
+                       decoration-muted="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_employee_movement_search" model="ir.ui.view">
+        <field name="name">jin.employee.movement.search</field>
+        <field name="model">jin.employee.movement</field>
+        <field name="arch" type="xml">
+            <search string="Employee Movements">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="new_job_id"/>
+                <field name="new_division_id"/>
+                <filter name="to_approve" string="To Approve" domain="[('state', '=', 'submitted')]"/>
+                <filter name="approved" string="Approved, not applied" domain="[('state', '=', 'approved')]"/>
+                <filter name="applied" string="Applied" domain="[('state', '=', 'applied')]"/>
+                <separator/>
+                <filter name="promotion" string="Promotions" domain="[('movement_type', '=', 'promotion')]"/>
+                <filter name="increment" string="Increments" domain="[('movement_type', '=', 'increment')]"/>
+                <filter name="transfer" string="Transfers" domain="[('movement_type', '=', 'transfer')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by': 'movement_type'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_date" string="Effective Date" context="{'group_by': 'effective_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_employee_movement" model="ir.actions.act_window">
+        <field name="name">Employee Movements</field>
+        <field name="res_model">jin.employee.movement</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_employee_movement_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Record a promotion, increment or transfer</p>
+            <p>An HR officer submits it, an Employees Administrator approves it, and it is
+               applied to the employee and their contract on the effective date.</p>
+        </field>
+    </record>
+</odoo>
