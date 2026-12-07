@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_employee_movement"
+              name="Movements"
+              parent="hr.menu_hr_employee_payroll"
+              action="action_employee_movement"
+              sequence="20"
+              groups="hr.group_hr_user"/>
+
+    <menuitem id="menu_attendance_jinasena" name="Processing"
+              parent="hr_attendance.menu_hr_attendance_root" sequence="15"
+              groups="hr_attendance.group_hr_attendance_officer"/>
+    <menuitem id="menu_punch_import" name="Punch Imports" parent="menu_attendance_jinasena"
+              action="action_punch_import" sequence="10"/>
+    <menuitem id="menu_attendance_exception" name="Exceptions" parent="menu_attendance_jinasena"
+              action="action_attendance_exception" sequence="20"/>
+    <menuitem id="menu_attendance_amendment" name="Corrections" parent="menu_attendance_jinasena"
+              action="action_attendance_amendment" sequence="30"/>
+    <menuitem id="menu_my_attendance_amendment" name="My Corrections"
+              parent="hr_attendance.menu_hr_attendance_root" action="action_my_attendance_amendment"
+              sequence="16"/>
+    <menuitem id="menu_attendance_analysis" name="Attendance Analysis"
+              parent="hr_attendance.menu_hr_attendance_reporting" action="action_attendance_analysis"
+              sequence="50" groups="hr_attendance.group_hr_attendance_officer"/>
+    <menuitem id="menu_attendance_late_summary" name="Monthly Late Summary"
+              parent="hr_attendance.menu_hr_attendance_reporting" action="action_attendance_late_summary"
+              sequence="51" groups="hr_attendance.group_hr_attendance_officer"/>
+    <menuitem id="menu_attendance_exception_report" name="Exceptions"
+              parent="hr_attendance.menu_hr_attendance_reporting" action="action_attendance_exception"
+              sequence="52" groups="hr_attendance.group_hr_attendance_officer"/>
+
+    <menuitem id="menu_payroll_jinasena" name="Jinasena Reports"
+              parent="hr_payroll.menu_hr_payroll_report" sequence="60"
+              groups="hr_payroll.group_hr_payroll_user"/>
+    <menuitem id="menu_gratuity_provision" name="Gratuity Provision" parent="menu_payroll_jinasena"
+              action="action_gratuity_provision" sequence="10"/>
+    <menuitem id="menu_tax_certificate" name="T-10 / T-9 Tax Reports" parent="menu_payroll_jinasena"
+              action="action_tax_certificate_wizard" sequence="20"/>
+    <menuitem id="menu_history_card" name="Annual History Card" parent="menu_payroll_jinasena"
+              action="action_history_card_wizard" sequence="30"/>
+    <menuitem id="menu_attendance_register" name="Monthly Attendance Register"
+              parent="hr_attendance.menu_hr_attendance_reporting"
+              action="action_attendance_register_wizard" sequence="53"
+              groups="hr_attendance.group_hr_attendance_officer"/>
+    <menuitem id="menu_hr_jinasena_reports" name="Jinasena"
+              parent="hr.hr_menu_hr_reports" sequence="60" groups="hr.group_hr_user"/>
+    <menuitem id="menu_new_joiners" name="New Joiners" parent="menu_hr_jinasena_reports"
+              action="action_new_joiners" sequence="10"/>
+    <menuitem id="menu_leavers" name="Resigned / Left" parent="menu_hr_jinasena_reports"
+              action="action_leavers" sequence="20"/>
+    <menuitem id="menu_increments" name="Increments and Promotions" parent="menu_hr_jinasena_reports"
+              action="action_increments" sequence="30"/>
+    <menuitem id="menu_headcount" name="Headcount" parent="menu_hr_jinasena_reports"
+              action="action_headcount" sequence="40"/>
+</odoo>

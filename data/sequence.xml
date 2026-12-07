@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_employee_movement" model="ir.sequence">
+        <field name="name">Employee Movement</field>
+        <field name="code">jin.employee.movement</field>
+        <field name="prefix">MOV/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_attendance_punch_import" model="ir.sequence">
+        <field name="name">Attendance Punch Import</field>
+        <field name="code">jin.attendance.punch.import</field>
+        <field name="prefix">PUNCH/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_attendance_amendment" model="ir.sequence">
+        <field name="name">Attendance Amendment</field>
+        <field name="code">jin.attendance.amendment</field>
+        <field name="prefix">AMD/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

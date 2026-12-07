@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Gratuity provision -->
+    <record id="view_gratuity_provision_form" model="ir.ui.view">
+        <field name="name">jin.gratuity.provision.form</field>
+        <field name="model">jin.gratuity.provision</field>
+        <field name="arch" type="xml">
+            <form string="Gratuity Provision">
+                <header>
+                    <button name="action_compute" type="object" string="Calculate" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="date"/>
+                            <field name="include_under_minimum"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="total"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <tree create="0" delete="0">
+                            <field name="employee_id"/>
+                            <field name="department_id"/>
+                            <field name="join_date"/>
+                            <field name="years"/>
+                            <field name="currency_id" column_invisible="True"/>
+                            <field name="wage"/>
+                            <field name="amount" sum="Total"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_gratuity_provision" model="ir.actions.act_window">
+        <field name="name">Gratuity Provision</field>
+        <field name="res_model">jin.gratuity.provision</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <!-- Tax reports -->
+    <record id="view_tax_certificate_wizard_form" model="ir.ui.view">
+        <field name="name">jin.tax.certificate.wizard.form</field>
+        <field name="model">jin.tax.certificate.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Tax Reports">
+                <group>
+                    <field name="year"/>
+                    <field name="employee_ids" widget="many2many_tags"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                </group>
+                <div class="text-muted">
+                    Totals come from validated payslips: the gross rule and the PAYE / APIT rule
+                    codes set in Settings. Check the layout against the current Inland Revenue
+                    format before filing.
+                </div>
+                <footer>
+                    <button name="action_print_t10" type="object" string="Print T-10 Certificates" class="btn-primary"/>
+                    <button name="action_print_t9" type="object" string="Print T-9 Schedule" class="btn-secondary"/>
+                    <button special="cancel" string="Close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tax_certificate_wizard" model="ir.actions.act_window">
+        <field name="name">T-10 / T-9 Tax Reports</field>
+        <field name="res_model">jin.tax.certificate.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- History card -->
+    <record id="view_history_card_wizard_form" model="ir.ui.view">
+        <field name="name">jin.history.card.wizard.form</field>
+        <field name="model">jin.history.card.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Annual History Card">
+                <group>
+                    <field name="year"/>
+                    <field name="employee_ids" widget="many2many_tags"/>
+                </group>
+                <footer>
+                    <button name="action_print" type="object" string="Print" class="btn-primary"/>
+                    <button special="cancel" string="Close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_history_card_wizard" model="ir.actions.act_window">
+        <field name="name">Annual History Card</field>
+        <field name="res_model">jin.history.card.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Attendance register -->
+    <record id="view_attendance_register_wizard_form" model="ir.ui.view">
+        <field name="name">jin.attendance.register.wizard.form</field>
+        <field name="model">jin.attendance.register.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Attendance Register">
+                <group>
+                    <field name="month"/>
+                    <field name="year"/>
+                    <field name="department_ids" widget="many2many_tags"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                </group>
+                <footer>
+                    <button name="action_print" type="object" string="Print" class="btn-primary"/>
+                    <button special="cancel" string="Close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_attendance_register_wizard" model="ir.actions.act_window">
+        <field name="name">Monthly Attendance Register</field>
+        <field name="res_model">jin.attendance.register.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- HR movement lists -->
+    <record id="action_new_joiners" model="ir.actions.act_window">
+        <field name="name">New Joiners</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('first_contract_date', '!=', False)]</field>
+        <field name="context">{'search_default_jin_joined_this_year': 1}</field>
+    </record>
+
+    <record id="action_leavers" model="ir.actions.act_window">
+        <field name="name">Resigned / Left</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('active', '=', False), ('departure_date', '!=', False)]</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <record id="action_increments" model="ir.actions.act_window">
+        <field name="name">Increments and Promotions</field>
+        <field name="res_model">jin.employee.movement</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('state', '=', 'applied'), ('movement_type', 'in', ('increment', 'promotion'))]</field>
+    </record>
+
+    <record id="view_employee_headcount_pivot" model="ir.ui.view">
+        <field name="name">hr.employee.pivot.jinasena.headcount</field>
+        <field name="model">hr.employee</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <pivot string="Headcount">
+                <field name="department_id" type="row"/>
+                <field name="jin_division_id" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_headcount" model="ir.actions.act_window">
+        <field name="name">Headcount</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">pivot,graph,tree</field>
+        <field name="view_id" ref="view_employee_headcount_pivot"/>
+    </record>
+
+    <record id="view_employee_filter_payroll_upgrade" model="ir.ui.view">
+        <field name="name">hr.employee.search.jinasena.payroll.upgrade</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="jin_division_id"/>
+                <filter name="jin_joined_this_year" string="Joined This Year"
+                        domain="[('first_contract_date', '&gt;=', (context_today() + relativedelta(month=1, day=1)).strftime('%Y-%m-%d'))]"/>
+                <filter name="jin_joined_date" string="Joining Date" date="first_contract_date"/>
+                <filter name="jin_departure_date" string="Departure Date" date="departure_date"/>
+                <filter name="jin_group_division" string="Division" context="{'group_by': 'jin_division_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Gratuity on the employee -->
+    <record id="view_employee_form_gratuity" model="ir.ui.view">
+        <field name="name">hr.employee.form.jinasena.gratuity</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='hr_settings']" position="inside">
+                <group string="Gratuity" name="jin_gratuity" groups="hr.group_hr_user">
+                    <field name="jin_currency_id" invisible="1"/>
+                    <field name="jin_service_years"/>
+                    <field name="jin_gratuity_amount"/>
+                    <button name="action_jin_gratuity_to_import" type="object"
+                            string="Add Gratuity to Payroll Import" class="btn-secondary"
+                            invisible="not jin_gratuity_amount" groups="hr_payroll.group_hr_payroll_user"
+                            colspan="2"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
